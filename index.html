@@ -1,0 +1,609 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Fog Water Collection Calculator&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>* {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-sizing: border-box;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>min-height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #333;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.container {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-width: 800px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 0 auto;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(255, 255, 255, 0.95);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 30px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>backdrop-filter: blur(10px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>h1 {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(135deg, #667eea, #764ba2);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-background-clip: text;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-text-fill-color: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-clip: text;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 2.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.subtitle {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #666;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 30px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1.1rem;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.section {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 25px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(255, 255, 255, 0.7);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid rgba(255, 255, 255, 0.3);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.section h3 {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #4a5568;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gap: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.form-group {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>grid-template-columns: 1fr 1fr;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gap: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.form-group.full {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>grid-template-columns: 1fr;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>label {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #4a5568;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 5px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>input, select {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 2px solid rgba(102, 126, 234, 0.2);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.3s ease;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>input:focus, select:focus {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>outline: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-color: #667eea;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(135deg, #667eea, #764ba2);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 15px 30px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.3s ease;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 10px 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn:hover {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: translateY(-2px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn:disabled {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>opacity: 0.6;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: not-allowed;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.results {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 2px solid rgba(102, 126, 234, 0.2);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 25px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-top: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.results.show {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animation: slideIn 0.5s ease-out;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes slideIn {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>from { opacity: 0; transform: translateY(20px); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>to { opacity: 1; transform: translateY(0); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.result-item {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 12px 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-bottom: 1px solid rgba(102, 126, 234, 0.1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.result-item:last-child {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-bottom: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.result-label {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #4a5568;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.result-value {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1.2rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #667eea;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.weather-info {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(102, 126, 234, 0.05);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 15px 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.loading {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #667eea;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-style: italic;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.error {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(255, 59, 48, 0.1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #d73502;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid rgba(255, 59, 48, 0.2);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 10px 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.equation {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(102, 126, 234, 0.05);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 20px 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Courier New', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1.1rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #4a5568;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid rgba(102, 126, 234, 0.2);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>@media (max-width: 768px) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>.form-group {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>grid-template-columns: 1fr;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>.container {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>margin: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>padding: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>h1 {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>font-size: 2rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h1&gt;🌫️ Fog Water Harvester&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="subtitle"&gt;Calculate water collection from atmospheric fog based on local weather conditions&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="equation"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>V̇ = A × U⊥ × LWC × η × ζ</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3&gt;📍 Location &amp; Weather&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="form-group full"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;label for="location"&gt;Location (City, State/Country)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="text" id="location" placeholder="e.g., San Diego, CA" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="btn" id="getWeather"&gt;Get Current Weather Data&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="weatherInfo"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3&gt;⚙️ System Configuration&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="form-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label for="netArea"&gt;Net Area (m²)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input type="number" id="netArea" value="1" min="0.1" step="0.1" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label for="windAngle"&gt;Wind Angle (degrees from perpendicular)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input type="number" id="windAngle" value="0" min="0" max="90" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="form-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label for="meshType"&gt;Mesh Type&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;select id="meshType"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;option value="0.25"&gt;Double-layer Raschel 35% (η = 0.25)&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;option value="0.15"&gt;Basic Raschel (η = 0.15)&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;option value="0.30"&gt;Optimized Mesh (η = 0.30)&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;option value="0.35"&gt;Fog Harp/Coated (η = 0.35)&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label for="drainageEfficiency"&gt;Drainage Efficiency (ζ)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input type="number" id="drainageEfficiency" value="0.9" min="0.1" max="1" step="0.01" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3&gt;🌬️ Manual Weather Override (Optional)&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="form-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label for="manualWindSpeed"&gt;Wind Speed (m/s)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input type="number" id="manualWindSpeed" placeholder="Leave empty to use weather data" min="0" step="0.1" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label for="manualHumidity"&gt;Relative Humidity (%)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input type="number" id="manualHumidity" placeholder="Leave empty to use weather data" min="0" max="100" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="btn" id="calculate"&gt;Calculate Water Collection Rate&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="results" class="results"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3&gt;💧 Water Collection Results&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="resultsContent"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>class FogWaterCalculator {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>constructor() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.weatherData = null;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.initializeEventListeners();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>initializeEventListeners() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('getWeather').addEventListener('click', () =&gt; this.fetchWeatherData());</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('calculate').addEventListener('click', () =&gt; this.calculateWaterCollection());</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Auto-calculate when inputs change</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const inputs = ['netArea', 'windAngle', 'meshType', 'drainageEfficiency', 'manualWindSpeed', 'manualHumidity'];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>inputs.forEach(id =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>document.getElementById(id).addEventListener('input', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>if (this.weatherData) this.calculateWaterCollection();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>async fetchWeatherData() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const location = document.getElementById('location').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!location) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>this.showError('Please enter a location');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const weatherInfo = document.getElementById('weatherInfo');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>weatherInfo.innerHTML = '&lt;div class="loading"&gt;Fetching real weather data...&lt;/div&gt;';</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const apiKey = '0193481e7c5f93273b606569f3e8fda3';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const apiUrl = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(location)}&amp;appid=${apiKey}&amp;units=metric`;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const response = await fetch(apiUrl);</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (!response.ok) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>// If API fails, fall back to simulation with a note</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>console.log('API response not OK, falling back to simulation');</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>throw new Error(`API Error: ${response.status}`);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const data = await response.json();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>this.weatherData = this.parseOpenWeatherData(data);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>this.displayWeatherInfo(this.weatherData);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>this.calculateWaterCollection();</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>} catch (error) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>console.log('Weather API error, using simulation:', error);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Fallback to simulation with a note</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const mockWeatherData = this.generateMockWeatherData(location);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>mockWeatherData.isSimulated = true;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>this.weatherData = mockWeatherData;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>this.displayWeatherInfo(mockWeatherData);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>this.calculateWaterCollection();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>parseOpenWeatherData(data) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Convert OpenWeatherMap data to our format</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>location: `${data.name}, ${data.sys.country}`,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>windSpeed: Math.round(data.wind.speed * 10) / 10,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>humidity: data.main.humidity,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>temperature: Math.round(data.main.temp * 10) / 10,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>pressure: data.main.pressure,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>visibility: data.visibility ? data.visibility / 1000 : 10, // Convert m to km</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>weatherDescription: data.weather[0].description,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>timestamp: new Date().toLocaleString(),</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>isSimulated: false</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>generateMockWeatherData(location) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Generate realistic weather data based on location patterns</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const isCoastal = /san diego|los angeles|san francisco|monterey|santa barbara/i.test(location);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const currentHour = new Date().getHours();</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>let baseWindSpeed, baseHumidity, baseTemp;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (isCoastal) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Coastal areas have higher humidity and marine layer influence</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>baseWindSpeed = currentHour &gt;= 6 &amp;&amp; currentHour &lt;= 10 ? 4 + Math.random() * 3 : 1 + Math.random() * 4;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>baseHumidity = currentHour &gt;= 22 || currentHour &lt;= 8 ? 75 + Math.random() * 20 : 60 + Math.random() * 25;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>baseTemp = 15 + Math.random() * 10;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Inland areas</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>baseWindSpeed = 1 + Math.random() * 3;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>baseHumidity = currentHour &gt;= 22 || currentHour &lt;= 8 ? 60 + Math.random() * 20 : 40 + Math.random() * 30;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>baseTemp = 20 + Math.random() * 15;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>return {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>location: location,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>windSpeed: Math.round(baseWindSpeed * 10) / 10,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>humidity: Math.round(baseHumidity),</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>temperature: Math.round(baseTemp * 10) / 10,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>pressure: 1013 + (Math.random() - 0.5) * 20,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>visibility: Math.random() * 10 + 5,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>weatherDescription: "simulated conditions",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>timestamp: new Date().toLocaleString(),</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>isSimulated: true</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>displayWeatherInfo(data) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const weatherInfo = document.getElementById('weatherInfo');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const dataSource = data.isSimulated ?<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>'&lt;div style="color: #f59e0b; font-size: 0.9rem; margin-bottom: 10px;"&gt;📡 Using simulated data (API key may still be activating)&lt;/div&gt;' :<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>'&lt;div style="color: #10b981; font-size: 0.9rem; margin-bottom: 10px;"&gt;🌐 Real-time weather data&lt;/div&gt;';</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const weatherDesc = data.weatherDescription ?<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`&lt;div&gt;&lt;strong&gt;Conditions:&lt;/strong&gt; ${data.weatherDescription}&lt;/div&gt;` : '';</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>weatherInfo.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="weather-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>${dataSource}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h4&gt;Current Weather for ${data.location}&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 10px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div&gt;&lt;strong&gt;Wind:&lt;/strong&gt; ${data.windSpeed} m/s&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div&gt;&lt;strong&gt;Humidity:&lt;/strong&gt; ${data.humidity}%&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div&gt;&lt;strong&gt;Temperature:&lt;/strong&gt; ${data.temperature}°C&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div&gt;&lt;strong&gt;Visibility:&lt;/strong&gt; ${data.visibility.toFixed(1)} km&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>${weatherDesc}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div style="font-size: 0.9rem; color: #666; margin-top: 10px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>Updated: ${data.timestamp}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>calculateLWC(humidity, temperature, visibility) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Estimate Liquid Water Content based on humidity, temperature, and visibility</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// This is a simplified model - real LWC requires more sophisticated measurement</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>let lwc = 0;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (humidity &lt; 70) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Dry air - minimal fog potential</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>lwc = 0.005; // g/m³</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else if (humidity &lt; 85) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Moderate humidity</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>lwc = 0.02 + (humidity - 70) * 0.002;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// High humidity - fog likely</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>lwc = 0.05 + (humidity - 85) * 0.01;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Visibility factor (lower visibility = denser fog)</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (visibility &lt; 1) lwc *= 3;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>else if (visibility &lt; 2) lwc *= 2;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>else if (visibility &lt; 5) lwc *= 1.5;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Temperature factor (cooler air holds more fog)</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (temperature &lt; 15) lwc *= 1.3;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>else if (temperature &gt; 25) lwc *= 0.7;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Cap at reasonable maximum</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return Math.min(lwc, 0.5);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>calculateWaterCollection() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!this.weatherData) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>this.showError('Please fetch weather data first');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Get user inputs</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const netArea = parseFloat(document.getElementById('netArea').value) || 1;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const windAngle = parseFloat(document.getElementById('windAngle').value) || 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const eta = parseFloat(document.getElementById('meshType').value) || 0.25;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const zeta = parseFloat(document.getElementById('drainageEfficiency').value) || 0.9;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Use manual overrides if provided</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const windSpeed = parseFloat(document.getElementById('manualWindSpeed').value) || this.weatherData.windSpeed;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const humidity = parseFloat(document.getElementById('manualHumidity').value) || this.weatherData.humidity;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Calculate derived values</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const windPerpendicular = windSpeed * Math.cos(windAngle * Math.PI / 180);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const lwc = this.calculateLWC(humidity, this.weatherData.temperature, this.weatherData.visibility);</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Main equation: V̇ = A × U⊥ × LWC × η × ζ</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const captureRateLitersPerSecond = netArea * windPerpendicular * (lwc / 1000) * eta * zeta;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const captureRatePerHour = captureRateLitersPerSecond * 3600;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const captureRatePerDay = captureRatePerHour * 24;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Calculate scenario-based estimates</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const scenarios = this.calculateScenarios(netArea, windPerpendicular, lwc, eta, zeta, humidity);</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.displayResults({</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>captureRatePerHour,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>captureRatePerDay,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>windPerpendicular,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>lwc,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>scenarios,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>inputs: { netArea, windSpeed, windAngle, eta, zeta, humidity }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>calculateScenarios(area, windPerp, lwc, eta, zeta, humidity) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Based on the document's three scenarios</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const scenarios = [];</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Current conditions</p>
+<p class="p1"><span class="Apple-converted-space">                </span>scenarios.push({</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>name: 'Current Conditions',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>rate: area * windPerp * (lwc / 1000) * eta * zeta * 3600,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>description: 'Based on current weather'</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Optimal morning scenario (if it's not already morning)</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const currentHour = new Date().getHours();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (currentHour &lt; 6 || currentHour &gt; 10) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const morningWind = 4; // m/s</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const morningLWC = humidity &gt; 80 ? 0.4 : 0.15; // g/m³</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const morningRate = area * morningWind * (morningLWC / 1000) * eta * zeta * 3600;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>scenarios.push({</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>name: 'Optimal Morning (6-9 AM)',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>rate: morningRate,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>description: 'Marine layer, high humidity, moderate wind'</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Winter storm scenario</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const stormWind = 8; // m/s</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const stormLWC = 0.3; // g/m³</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const stormRate = area * stormWind * (stormLWC / 1000) * eta * zeta * 3600;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>scenarios.push({</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>name: 'Winter Storm Conditions',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>rate: stormRate,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>description: 'Strong wind, dense fog/drizzle'</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>return scenarios;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>displayResults(results) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const resultsDiv = document.getElementById('results');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const resultsContent = document.getElementById('resultsContent');</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>let content = `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="result-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="result-label"&gt;Current Collection Rate&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="result-value"&gt;${results.captureRatePerHour.toFixed(3)} L/hour&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="result-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="result-label"&gt;Daily Potential (24h)&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="result-value"&gt;${results.captureRatePerDay.toFixed(2)} L/day&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="result-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="result-label"&gt;Effective Wind Speed&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="result-value"&gt;${results.windPerpendicular.toFixed(2)} m/s&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="result-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="result-label"&gt;Estimated LWC&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="result-value"&gt;${results.lwc.toFixed(3)} g/m³&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h4 style="margin-top: 20px; color: #4a5568;"&gt;Scenario Comparisons:&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>results.scenarios.forEach(scenario =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>content += `</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="result-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="result-label"&gt;${scenario.name}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div style="font-size: 0.9rem; color: #666;"&gt;${scenario.description}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="result-value"&gt;${scenario.rate.toFixed(3)} L/hr&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Add efficiency notes</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (results.captureRatePerHour &lt; 0.01) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>content += `</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div style="background: rgba(255, 193, 7, 0.1); padding: 15px; border-radius: 8px; margin-top: 15px; border: 1px solid rgba(255, 193, 7, 0.3);"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;strong&gt;⚠️ Low Collection Rate:&lt;/strong&gt; Current conditions are not optimal for fog harvesting.<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>Consider waiting for better weather (higher humidity, wind) or focusing on dew collection instead.</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else if (results.captureRatePerHour &gt; 1) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>content += `</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div style="background: rgba(40, 167, 69, 0.1); padding: 15px; border-radius: 8px; margin-top: 15px; border: 1px solid rgba(40, 167, 69, 0.3);"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;strong&gt;✅ Excellent Conditions:&lt;/strong&gt; These are great conditions for fog harvesting!<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>Make sure your drainage system can handle the high collection rate.</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>resultsContent.innerHTML = content;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>resultsDiv.classList.add('show');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>showError(message) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const weatherInfo = document.getElementById('weatherInfo');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>weatherInfo.innerHTML = `&lt;div class="error"&gt;${message}&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Initialize the app</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.addEventListener('DOMContentLoaded', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>new FogWaterCalculator();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
